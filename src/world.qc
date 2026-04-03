@@ -205,6 +205,7 @@ void() worldspawn =
 
 // sounds used from C physics code
 	precache_sound ("demon/dland2.wav");		// landing thud
+	precache_sound ("blob/land1.wav");			// stomp kill
 	precache_sound ("misc/h2ohit1.wav");		// landing splash
 
 // setup precaches allways needed

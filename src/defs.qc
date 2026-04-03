@@ -237,6 +237,8 @@ void		end_sys_fields;			// flag for structure dumping
 ==============================================================================
 */
 
+.float		shrink_size;	// current size percentage (100/90/80/70/60/50), 0 = not shrinkable
+
 
 //
 // constants
@@ -423,6 +425,7 @@ entity	newmis;			// launch_spike sets this after spawning it
 entity	activator;		// the entity that activated a trigger or brush
 
 entity	damage_attacker;	// set by T_Damage
+float	spike_hit;			// set to 1 by T_Damage when inflictor is a spike
 float	framecount;
 
 float		skill;

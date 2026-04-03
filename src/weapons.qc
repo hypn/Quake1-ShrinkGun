@@ -643,7 +643,7 @@ void() W_FireSuperSpikes =
 	local vector	dir;
 	local entity	old;
 	
-	sound (self, CHAN_WEAPON, "weapons/spike2.wav", 1, ATTN_NORM);
+	sound (self, CHAN_WEAPON, "items/itembk2.wav", 1, ATTN_NORM);
 	self.attack_finished = time + 0.2;
 	self.currentammo = self.ammo_nails = self.ammo_nails - 2;
 	dir = aim (self, 1000);
@@ -674,7 +674,7 @@ void(float ox) W_FireSpikes =
 		return;
 	}
 
-	sound (self, CHAN_WEAPON, "weapons/rocket1i.wav", 1, ATTN_NORM);
+	sound (self, CHAN_WEAPON, "items/itembk2.wav", 1, ATTN_NORM);
 	self.attack_finished = time + 0.2;
 	self.currentammo = self.ammo_nails = self.ammo_nails - 1;
 	dir = aim (self, 1000);
@@ -704,7 +704,8 @@ local float rand;
 // hit something that bleeds
 	if (other.takedamage)
 	{
-		spawn_touchblood (9);
+		if (!(other.flags & FL_MONSTER))
+			spawn_touchblood (9);
 		T_Damage (other, self, self.owner, 9);
 	}
 	else
@@ -744,7 +745,8 @@ local float rand;
 // hit something that bleeds
 	if (other.takedamage)
 	{
-		spawn_touchblood (18);
+		if (!(other.flags & FL_MONSTER))
+			spawn_touchblood (18);
 		T_Damage (other, self, self.owner, 18);
 	}
 	else

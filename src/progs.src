@@ -2,6 +2,7 @@
 
 defs.qc
 subs.qc
+shrinkgun.qc
 fight.qc
 ai.qc
 combat.qc

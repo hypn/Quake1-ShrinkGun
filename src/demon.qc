@@ -148,7 +148,8 @@ void(entity attacker, float damage)	demon1_pain =
 		return;
 
 	self.pain_finished = time + 1;
-    sound (self, CHAN_VOICE, "demon/dpain1.wav", 1, ATTN_NORM);
+	if (!spike_hit)
+		sound (self, CHAN_VOICE, "demon/dpain1.wav", 1, ATTN_NORM);
 
 	if (random()*200 > damage)
 		return;		// didn't flinch
@@ -203,6 +204,11 @@ void() monster_demon1 =
 		return;
 	}
 	precache_model ("progs/demon.mdl");
+	precache_model ("progs/demon_90.mdl");
+	precache_model ("progs/demon_80.mdl");
+	precache_model ("progs/demon_70.mdl");
+	precache_model ("progs/demon_60.mdl");
+	precache_model ("progs/demon_50.mdl");
 	precache_model ("progs/h_demon.mdl");
 
 	precache_sound ("demon/ddeath.wav");
@@ -218,6 +224,7 @@ void() monster_demon1 =
 	setmodel (self, "progs/demon.mdl");
 
 	setsize (self, VEC_HULL2_MIN, VEC_HULL2_MAX);
+	self.shrink_size = 100;
 	self.health = 300;
 
 	self.th_stand = demon1_stand1;
@@ -362,7 +369,10 @@ void()	Demon_JumpTouch =
 		if (self.flags & FL_ONGROUND)
 		{	// jump randomly to not get hung up
 //dprint ("popjump\n");
-	self.touch = SUB_Null;
+	if (self.shrink_size > 0 && self.shrink_size <= 50)
+		self.touch = monster_stomp_touch;
+	else
+		self.touch = SUB_Null;
 	self.think = demon1_jump1;
 	self.nextthink = time + 0.1;
 
@@ -374,7 +384,10 @@ void()	Demon_JumpTouch =
 		return;	// not on ground yet
 	}
 
-	self.touch = SUB_Null;
+	if (self.shrink_size > 0 && self.shrink_size <= 50)
+		self.touch = monster_stomp_touch;
+	else
+		self.touch = SUB_Null;
 	self.think = demon1_jump11;
 	self.nextthink = time + 0.1;
 };

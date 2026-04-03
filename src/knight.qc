@@ -170,7 +170,8 @@ void(entity attacker, float damage)	knight_pain =
 
 	r = random();
 	
-	sound (self, CHAN_VOICE, "knight/khurt.wav", 1, ATTN_NORM);
+	if (!spike_hit)
+		sound (self, CHAN_VOICE, "knight/khurt.wav", 1, ATTN_NORM);
 	if (r < 0.85)
 	{
 		knight_pain1 ();
@@ -260,6 +261,11 @@ void() monster_knight =
 		return;
 	}
 	precache_model ("progs/knight.mdl");
+	precache_model ("progs/knight_90.mdl");
+	precache_model ("progs/knight_80.mdl");
+	precache_model ("progs/knight_70.mdl");
+	precache_model ("progs/knight_60.mdl");
+	precache_model ("progs/knight_50.mdl");
 	precache_model ("progs/h_knight.mdl");
 
 	precache_sound ("knight/kdeath.wav");
@@ -275,6 +281,7 @@ void() monster_knight =
 	setmodel (self, "progs/knight.mdl");
 
 	setsize (self, '-16 -16 -24', '16 16 40');
+	self.shrink_size = 100;
 	self.health = 75;
 
 	self.th_stand = knight_stand1;

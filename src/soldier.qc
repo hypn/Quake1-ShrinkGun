@@ -169,11 +169,15 @@ void(entity attacker, float damage)	army_pain =
 
 	r = random();
 
+	if (spike_hit)
+		r = 0;	// always use first pain anim, no sound
+
 	if (r < 0.2)
 	{
 		self.pain_finished = time + 0.6;
 		army_pain1 ();
-		sound (self, CHAN_VOICE, "soldier/pain1.wav", 1, ATTN_NORM);
+		if (!spike_hit)
+			sound (self, CHAN_VOICE, "soldier/pain1.wav", 1, ATTN_NORM);
 	}
 	else if (r < 0.6)
 	{
@@ -268,6 +272,11 @@ void() monster_army =
 		return;
 	}
 	precache_model ("progs/soldier.mdl");
+	precache_model ("progs/soldier_90.mdl");
+	precache_model ("progs/soldier_80.mdl");
+	precache_model ("progs/soldier_70.mdl");
+	precache_model ("progs/soldier_60.mdl");
+	precache_model ("progs/soldier_50.mdl");
 	precache_model ("progs/h_guard.mdl");
 	precache_model ("progs/gib1.mdl");
 	precache_model ("progs/gib2.mdl");
@@ -289,6 +298,7 @@ void() monster_army =
 	setmodel (self, "progs/soldier.mdl");
 
 	setsize (self, '-16 -16 -24', '16 16 40');
+	self.shrink_size = 100;
 	self.health = 30;
 
 	self.th_stand = army_stand1;

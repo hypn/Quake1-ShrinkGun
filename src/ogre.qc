@@ -338,7 +338,8 @@ void(entity attacker, float damage)	ogre_pain =
 	if (self.pain_finished > time)
 		return;
 
-	sound (self, CHAN_VOICE, "ogre/ogpain1.wav", 1, ATTN_NORM);		
+	if (!spike_hit)
+		sound (self, CHAN_VOICE, "ogre/ogpain1.wav", 1, ATTN_NORM);
 
 	r = random();
 	
@@ -440,6 +441,11 @@ void() monster_ogre =
 		return;
 	}
 	precache_model ("progs/ogre.mdl");
+	precache_model ("progs/ogre_90.mdl");
+	precache_model ("progs/ogre_80.mdl");
+	precache_model ("progs/ogre_70.mdl");
+	precache_model ("progs/ogre_60.mdl");
+	precache_model ("progs/ogre_50.mdl");
 	precache_model ("progs/h_ogre.mdl");
 	precache_model ("progs/grenade.mdl");
 
@@ -457,6 +463,7 @@ void() monster_ogre =
 	setmodel (self, "progs/ogre.mdl");
 
 	setsize (self, VEC_HULL2_MIN, VEC_HULL2_MAX);
+	self.shrink_size = 100;
 	self.health = 200;
 
 	self.th_stand = ogre_stand1;

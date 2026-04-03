@@ -375,7 +375,8 @@ void() wiz_die =
 
 void(entity attacker, float damage) Wiz_Pain =
 {
-	sound (self, CHAN_VOICE, "wizard/wpain.wav", 1, ATTN_NORM);
+	if (!spike_hit)
+		sound (self, CHAN_VOICE, "wizard/wpain.wav", 1, ATTN_NORM);
 	if (random()*70 > damage)
 		return;		// didn't flinch
 
@@ -398,6 +399,11 @@ void() monster_wizard =
 		return;
 	}
 	precache_model ("progs/wizard.mdl");
+	precache_model ("progs/wizard_90.mdl");
+	precache_model ("progs/wizard_80.mdl");
+	precache_model ("progs/wizard_70.mdl");
+	precache_model ("progs/wizard_60.mdl");
+	precache_model ("progs/wizard_50.mdl");
 	precache_model ("progs/h_wizard.mdl");
 	precache_model ("progs/w_spike.mdl");
 
@@ -415,6 +421,7 @@ void() monster_wizard =
 	setmodel (self, "progs/wizard.mdl");
 
 	setsize (self, '-16 -16 -24', '16 16 40');
+	self.shrink_size = 100;
 	self.health = 80;
 
 	self.th_stand = wiz_stand1;

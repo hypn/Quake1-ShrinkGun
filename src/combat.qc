@@ -123,6 +123,7 @@ void(entity targ, entity inflictor, entity attacker, float damage) T_Damage=
 	local	entity	oldself;
 	local	float	save;
 	local	float	take;
+	local	float	orig_take;
 
 	if (!targ.takedamage)
 		return;
@@ -182,6 +183,11 @@ void(entity targ, entity inflictor, entity attacker, float damage) T_Damage=
 	if ( (teamplay == 1) && (targ.team > 0)&&(targ.team == attacker.team) )
 		return;
 		
+// Spikes never do HP damage
+	orig_take = take;
+	if (inflictor.classname == "spike" && (targ.flags & FL_MONSTER))
+		take = 0;
+
 // do the damage
 	targ.health = targ.health - take;
 			
@@ -213,11 +219,16 @@ void(entity targ, entity inflictor, entity attacker, float damage) T_Damage=
 
 	if (self.th_pain)
 	{
-		self.th_pain (attacker, take);
+		spike_hit = (inflictor.classname == "spike");
+		self.th_pain (attacker, orig_take);
+		spike_hit = 0;
 	// nightmare mode monsters don't go into pain frames often
 		if (skill == 3)
-			self.pain_finished = time + 5;		
+			self.pain_finished = time + 5;
 	}
+
+	if (inflictor.classname == "spike" && (self.flags & FL_MONSTER))
+		ShrinkEnemy (self);
 
 	self = oldself;
 };

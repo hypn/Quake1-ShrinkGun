@@ -215,7 +215,8 @@ void() dog_painb16	=[	$painb16 ,	dog_run1	] {};
 
 void() dog_pain =
 {
-	sound (self, CHAN_VOICE, "dog/dpain1.wav", 1, ATTN_NORM);
+	if (!spike_hit)
+		sound (self, CHAN_VOICE, "dog/dpain1.wav", 1, ATTN_NORM);
 
 	if (random() > 0.5)
 		dog_pain1 ();
@@ -354,6 +355,11 @@ void() monster_dog =
 	}
 	precache_model ("progs/h_dog.mdl");
 	precache_model ("progs/dog.mdl");
+	precache_model ("progs/dog_90.mdl");
+	precache_model ("progs/dog_80.mdl");
+	precache_model ("progs/dog_70.mdl");
+	precache_model ("progs/dog_60.mdl");
+	precache_model ("progs/dog_50.mdl");
 
 	precache_sound ("dog/dattack1.wav");
 	precache_sound ("dog/ddeath.wav");
@@ -367,6 +373,7 @@ void() monster_dog =
 	setmodel (self, "progs/dog.mdl");
 
 	setsize (self, '-32 -32 -24', '32 32 40');
+	self.shrink_size = 100;
 	self.health = 25;
 
 	self.th_stand = dog_stand1;

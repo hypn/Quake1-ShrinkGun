@@ -291,7 +291,8 @@ void() sham_pain6       =[      $pain6, sham_run1      ] {};
 
 void(entity attacker, float damage)	sham_pain =
 {
-	sound (self, CHAN_VOICE, "shambler/shurt2.wav", 1, ATTN_NORM);
+	if (!spike_hit)
+		sound (self, CHAN_VOICE, "shambler/shurt2.wav", 1, ATTN_NORM);
 
 	if (self.health <= 0)
 		return;		// allready dying, don't go into pain frame
@@ -352,6 +353,11 @@ void() monster_shambler =
 		return;
 	}
 	precache_model ("progs/shambler.mdl");
+	precache_model ("progs/shambler_90.mdl");
+	precache_model ("progs/shambler_80.mdl");
+	precache_model ("progs/shambler_70.mdl");
+	precache_model ("progs/shambler_60.mdl");
+	precache_model ("progs/shambler_50.mdl");
 	precache_model ("progs/s_light.mdl");
 	precache_model ("progs/h_shams.mdl");
 	precache_model ("progs/bolt.mdl");
@@ -371,6 +377,7 @@ void() monster_shambler =
 	setmodel (self, "progs/shambler.mdl");
 
 	setsize (self, VEC_HULL2_MIN, VEC_HULL2_MAX);
+	self.shrink_size = 100;
 	self.health = 600;
 
 	self.th_stand = sham_stand1;

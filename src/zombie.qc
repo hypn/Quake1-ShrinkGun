@@ -436,6 +436,9 @@ void(entity attacker, float take) zombie_pain =
 
 	self.health = 60;		// allways reset health
 
+	if (spike_hit)
+		return;				// nails never trigger zombie pain response
+
 	if (take < 9)
 		return;				// totally ignore
 
@@ -494,6 +497,11 @@ void() monster_zombie =
 	}
 
 	precache_model ("progs/zombie.mdl");
+	precache_model ("progs/zombie_90.mdl");
+	precache_model ("progs/zombie_80.mdl");
+	precache_model ("progs/zombie_70.mdl");
+	precache_model ("progs/zombie_60.mdl");
+	precache_model ("progs/zombie_50.mdl");
 	precache_model ("progs/h_zombie.mdl");
 	precache_model ("progs/zom_gib.mdl");
 
@@ -514,6 +522,7 @@ void() monster_zombie =
 	setmodel (self, "progs/zombie.mdl");
 
 	setsize (self, '-16 -16 -24', '16 16 40');
+	self.shrink_size = 100;
 	self.health = 60;
 
 	self.th_stand = zombie_stand1;
